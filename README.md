@@ -1,6 +1,6 @@
 # Rui Fang — academic website
 
-A lightweight Jekyll website for research, publications, and CV, deployed with GitHub Pages. The active template is maintained in this repository: compact academic layout, white background, blue links, and no JavaScript dependency for navigation. Original Academic Pages / Minimal Mistakes files and their MIT attribution are retained, but unused demo content and legacy assets are excluded from the build.
+The homepage uses the Direction 2 layout in `_layouts/home.html`, with hash navigation in `assets/home/home.js`. Edit `assets/home/data.js` for the homepage profile, news, papers and CV. Keep the Jekyll records below in sync for permanent links and the non-JavaScript fallback. Original Academic Pages / Minimal Mistakes files and their MIT attribution are retained, but unused demo content and legacy assets are excluded from the build.
 
 ## Preview and verify
 
@@ -31,7 +31,7 @@ docker run --rm -p 4000:4000 -v "$PWD:/usr/src/app" rui-academic
 ## Update content
 
 - `_pages/about.md`: introduction and research focus.
-- `_publications/*.md`: the single data source for publications, selected work, and web CV.
+- `_publications/*.md`: the Jekyll data source for publications, selected work, and web CV.
 - `_pages/cv.md`: education, awards, skills, and service.
 - `_data/publication_sections.yml`: publication grouping and order.
 - `_data/navigation.yml`: main navigation.

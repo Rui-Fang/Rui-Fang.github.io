@@ -1,13 +1,116 @@
 ---
-layout: default
+layout: null
 ---
-<header class="site-header profile-heading">
-  <h1 id="about-heading">{{ site.name }}</h1>
-  {% include primary-nav.html %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include seo.html %}
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/home/fish-3.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root { color-scheme:light; --bg:#fff; --ink:#172330; --body:#303943; --muted:#596878; --link:#2457a7; --rule:#dce2e8; --soft:#f5f7fa; }
+[data-theme=dark] { color-scheme:dark; --bg:#12171d; --ink:#f1f5fa; --body:#d3dce6; --muted:#a7b5c5; --link:#91c2ff; --rule:#34404e; --soft:#1b232c; }
+* { box-sizing:border-box }
+body { margin:auto; width:min(980px, 100% - 64px); background:var(--bg); color:var(--body); font:16px/1.65 Inter,system-ui,sans-serif; overflow-wrap:anywhere }
+a,button { color:var(--link); text-decoration:none }
+button { padding:0; font:inherit; background:none; border:0; cursor:pointer }
+a:hover,button:hover,[aria-current] { text-decoration:underline; text-underline-offset:4px }
+:focus-visible { outline:2px solid var(--link); outline-offset:4px }
+header,nav,footer,.row,.links,.filters { display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px }
+header,footer,.row { justify-content:space-between }
+header { border-bottom:1px solid var(--rule); padding:19px 0 }
+nav { gap:26px; font-size:15px }
+nav a { color:var(--body) }
+nav [aria-current] { color:var(--link); text-underline-offset:7px }
+#theme { display:grid; place-items:center; width:30px; height:30px; color:var(--ink) }
+[data-theme=light] .sun,[data-theme=dark] .moon { display:none }
+footer { margin:60px 0 32px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:13px }
+main:focus { outline:none }
+main { margin-top:40px; min-height:65vh }
+h1,h2,h3 { font-family:"Space Grotesk",Inter,system-ui,sans-serif; line-height:1.25; letter-spacing:-.025em; color:var(--ink); margin:0; font-weight:600 }
+h1 { font-size:34px }
+h2 { font-size:24px }
+h3 { font-size:20px; letter-spacing:-.015em }
+h3 a { color:inherit }
+h3 a:hover { color:var(--link) }
+p { margin:10px 0 }
+section { margin-top:40px }
+.intro { max-width:810px; text-wrap:pretty }
+.intro h1 { font-size:44px; font-weight:700; margin-bottom:12px }
+.links,.row>a,.row>button { font-size:14px; font-weight:500 }
+.intro .links { margin-top:16px; font-size:15px }
+.news { margin:12px 0 0; list-style:none; padding:0; font-size:15px }
+.news li { display:grid; grid-template-columns:90px 1fr; gap:12px; margin:5px 0; align-items:baseline }
+time { font:14px ui-monospace,Consolas,monospace; color:var(--muted) }
+.papers { margin-top:14px }
+.paper { display:grid; align-items:center; gap:34px; padding:26px 0; border-top:1px solid var(--rule); font-size:15px; line-height:1.55 }
+.illustrated { grid-template-columns:35% minmax(0,1fr) }
+.paper p { margin:7px 0 }
+.figure { display:block; background:white; border-radius:4px }
+.figure img { display:block; width:100%; max-height:235px; object-fit:contain }
+.authors,figcaption,.muted { font-size:14px; color:var(--muted) }
+.authors b,.venue { color:var(--ink); font-weight:600 }
+.venue { font-size:14px }
+.paper .links { margin-top:12px }
+.filters { margin:24px 0 12px; font-size:14px }
+input,select { font:inherit; background:var(--bg); color:inherit; border:1px solid var(--rule); border-radius:4px; padding:8px; max-width:100% }
+input[type=search] { flex:1; min-width:min(210px,100%) }
+label { display:flex; align-items:center; gap:5px }
+.detail { max-width:790px; margin:auto }
+.detail h1 { margin:18px 0 12px }
+.detail .links { margin:15px 0 }
+figure { margin:28px 0 }
+figure .figure img { max-height:470px }
+figcaption { margin-top:10px }
+pre { overflow:auto; padding:16px; background:var(--soft); font-size:13px }
+.cv-entry { padding:16px 0; border-bottom:1px solid var(--rule) }
+.cv-entry p { margin:4px 0; font-size:15px }
+#notice:not(:empty) { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); padding:8px 16px; background:var(--ink); color:var(--bg); border-radius:4px }
+@media(max-width:740px) {
+  body { width:calc(100% - 36px) }
+  header { padding:13px 0; gap:6px }
+  nav { gap:clamp(9px,3.4vw,20px); font-size:14px }
+  main,section { margin-top:30px }
+  .intro h1 { font-size:37px }
+  h1 { font-size:28px }
+  h2 { font-size:21px }
+  .links { gap:6px 15px }
+  .intro .links { display:grid; grid-template-columns:repeat(3,max-content); font-size:14px }
+  .news li { grid-template-columns:68px 1fr; gap:10px; margin:10px 0 }
+  time { font-size:13px }
+  .illustrated { grid-template-columns:1fr; gap:18px }
+  .paper { padding:22px 0 }
+  .filters>*:is(input,select) { width:100% }
+}
+@media print { header,button,.filters,footer { display:none } .paper,.cv-entry { break-inside:avoid } }
+</style>
+</head>
+<body>
+<header>
+  <a href="#overview" aria-label="Rui Fang home"><img style="display:block" width="36" height="36" src="/assets/home/fish-2.svg" alt=""></a>
+  <nav aria-label="Main">
+    <a href="#overview">Home</a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">CV</a>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
+  </nav>
 </header>
-{{ content }}
-<section class="home-section" aria-labelledby="selected-heading">
-  <div class="section-heading"><h2 id="selected-heading">Selected publications</h2><a href="{{ '/publications/' | relative_url }}">Full list</a></div>
-  {% assign selected = site.publications | where_exp: 'paper', 'paper.selected' | sort: 'selected' %}
-  <div class="paper-list">{% for post in selected %}{% include paper.html %}{% endfor %}</div>
-</section>
+<main id="app" tabindex="-1">
+  <h1 id="overview">{{ site.name }}</h1>
+  {{ content }}
+  <a id="publications" href="/publications/">Publications</a> · <a id="cv" href="/cv/">CV</a>
+</main>
+<footer></footer>
+<div id="notice" role="status"></div>
+<script src="/assets/home/data.js"></script>
+<script src="/assets/home/home.js"></script>
+</body>
+</html>
