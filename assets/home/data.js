@@ -22,8 +22,8 @@ window.SITE_DATA = {
     },
     "tagline": "Efficient Transformer inference, low-precision quantization, multi-task model compression, and trustworthy AI systems.",
     "bioParagraphs": [
-      "I’m a Ph.D. candidate in the NetDB Lab at National Taiwan University, advised by Prof. Ming-Syan Chen. I earned my B.S. and M.S. degrees at National Taipei University of Technology.",
-      "I study efficient inference and model compression for language and vision models. My work on quantization asks how much precision a model needs at each step of inference. I study how activation distributions change as computation proceeds and how errors introduced early can affect later predictions.",
+      "I’m a Ph.D. candidate in the NetDB Lab at National Taiwan University, advised by Prof. Ming-Syan Chen.",
+      "My research focuses on efficient inference and model compression for language and vision models. I study how quantization interacts with different inference architectures. For example, reusing layers can amplify quantization errors, and lowering precision can change when a model exits early.",
       "I design quantization methods and build CUDA and Triton kernels to measure their impact on throughput and memory use. I also work on KV cache management, multi-task pruning, and machine unlearning."
     ]
   },
