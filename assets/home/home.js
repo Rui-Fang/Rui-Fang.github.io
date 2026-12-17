@@ -5,7 +5,7 @@ const filter = {query:'', topic:'all', reviewed:false, compact:false};
 const summaries = {
   LoopQ: 'Quantization errors can accumulate when a language model reuses the same layers. LoopQ corrects for changes between passes while keeping one shared set of quantized weights.',
   MAQEE: 'Quantization can change when a vision Transformer exits. MAQEE chooses bit widths and exit thresholds together to account for this interaction.',
-  'WG-KV': 'Which tokens are worth storing in the KV cache? WG-KV learns to make that decision before writing each entry.',
+  'WG-KV': 'WG-KV keeps recent tokens in a sliding window and learns which ones to retain in the global KV cache.',
   LoGIC: 'Different tasks rely on different parts of a vision Transformer. LoGIC uses task-specific LoRA adapters to identify which weights to keep in a shared model.'
 };
 const headings = {
@@ -67,6 +67,7 @@ function service() {
   return `<section><h2>Academic Service</h2>${cv.service.map(text=>`<p>${text}</p>`).join('')}</section>`;
 }
 const newsLinks = {
+  '2026.10 EMNLP':['WG-KV','KV Admission','appeared at EMNLP 2026.'],
   '2026.12 ICLR 2027':['LoopQ','LoopQ','was accepted at ICLR 2027.'],
   '2026.12 NeurIPS':['MAQEE','MAQEE','appeared at NeurIPS 2026.'],
   '2026.09 ECML PKDD':['PruneStream','Mask as Memory','appeared at ECML PKDD 2026.']

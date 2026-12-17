@@ -61,13 +61,32 @@ for forbidden in ('posts', 'talks', 'teaching', 'portfolio', 'markdown', 'talkma
 ElementTree.parse(root / 'sitemap.xml')
 publications = list((root / 'publication').glob('*/index.html'))
 if len(publications) != 12: errors.append(f'Expected 12 publication pages; found {len(publications)}')
-for slug, venue in [('2026-amortized-precision-quantization','NeurIPS 2026'), ('2025-kv-admission','EMNLP 2026'), ('2026-hsmlog','ISSRE 2026')]:
+for slug, venue in [('2026-amortized-precision-quantization','NeurIPS 2026'), ('2026-hsmlog','ISSRE 2026')]:
     text = (root / 'publication' / slug / 'index.html').read_text()
     if venue not in text or '>Accepted<' not in text: errors.append(f'{slug}: acceptance missing')
 loopq = (root / 'publication/2026-loopq/index.html').read_text()
 for required in ('LoopQ: Quantization for Looped Language Models', 'ICLR 2027', '>Accepted<', 'Chia-Ming Cheng', 'https://arxiv.org/abs/2605.16343'):
     if required not in loopq: errors.append('LOOPQ missing ' + required)
 if 'under review' in loopq.lower(): errors.append('LOOPQ still marked under review')
+# The homepage renders these resources at runtime, outside the static HTML link check.
+data = (root / 'assets/home/data.js').read_text().strip()
+papers = json.loads(data.removeprefix('window.SITE_DATA = ').removesuffix(';'))['publications']
+if sorted(p['id'] for p in papers) != sorted(path.parent.name for path in publications):
+    errors.append('Homepage and permanent paper pages disagree')
+for paper in papers:
+    slug = paper['id']
+    if len(paper['overview']) != 3 or not all(paper['overview']):
+        errors.append(f'{slug}: incomplete overview')
+    image = paper.get('figureImg')
+    if image:
+        path = root / image.lstrip('/')
+        if not path.is_file() or not path.stat().st_size or not paper.get('figureCaption'):
+            errors.append(f'{slug}: missing figure or caption: {image}')
+    elif paper.get('selected') is not None:
+        errors.append(f'{slug}: missing selected publication figure')
+wg = (root / 'publication/2025-kv-admission/index.html').read_text()
+for required in ('Long-Context LLM Inference', 'EMNLP 2026', 'https://aclanthology.org/2026.emnlp-main.1063/'):
+    if required not in wg: errors.append('WG-KV missing ' + required)
 if errors:
     print('\n'.join(errors)); sys.exit(1)
 print(f'PASS: {len(pages)} HTML pages, {len(publications)} publications, local links, metadata, sitemap, and publication status.')
