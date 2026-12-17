@@ -67,6 +67,7 @@ function service() {
   return `<section><h2>Academic Service</h2>${cv.service.map(text=>`<p>${text}</p>`).join('')}</section>`;
 }
 const newsLinks = {
+  '2026.12 ICLR 2027':['LoopQ','LoopQ','was accepted at ICLR 2027.'],
   '2026.12 NeurIPS':['MAQEE','MAQEE','appeared at NeurIPS 2026.'],
   '2026.09 ECML PKDD':['PruneStream','Mask as Memory','appeared at ECML PKDD 2026.']
 };
@@ -82,8 +83,7 @@ function home() {
   const selected = publications.filter(p=>p.selected != null).sort((a,b)=>a.selected-b.selected);
   app.innerHTML = `<div class="intro">
     <h1>${profile.name}</h1>
-    <p>I’m a Ph.D. candidate in the NetDB Lab at ${profile.institution}, advised by ${profile.advisor}.</p>
-    <p>I study efficient Transformer inference, especially how quantization affects models that reuse layers or exit early. I also work on multi-task pruning and machine unlearning.</p>
+    ${profile.bioParagraphs.map(text=>`<p>${text}</p>`).join('')}
     <div class="links">
       <a href="mailto:${profile.email}">Email</a><a href="${links.scholar}">Google Scholar</a>
       <a href="${links.github}">GitHub</a><a href="${links.orcid}">ORCID</a>

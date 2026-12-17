@@ -22,11 +22,17 @@ window.SITE_DATA = {
     },
     "tagline": "Efficient Transformer inference, low-precision quantization, multi-task model compression, and trustworthy AI systems.",
     "bioParagraphs": [
-      "I am a Ph.D. candidate at National Taiwan University, advised by Prof. Ming-Syan Chen in the NetDB Lab (Network Database Laboratory). Before joining NTU, I received my M.S. and B.S. degrees from National Taipei University of Technology.",
-      "My research focuses on efficient inference and model compression for Transformers, including looped and early-exit quantization, KV-cache admission, multi-task pruning, and machine unlearning, as well as secure hardware-aware deployment."
+      "I’m a Ph.D. candidate in the NetDB Lab at National Taiwan University, advised by Prof. Ming-Syan Chen. I earned my B.S. and M.S. degrees at National Taipei University of Technology.",
+      "I study efficient inference and model compression for language and vision models. My work on quantization asks how much precision a model needs at each step of inference. I study how activation distributions change as computation proceeds and how errors introduced early can affect later predictions.",
+      "I design quantization methods and build CUDA and Triton kernels to measure their impact on throughput and memory use. I also work on KV cache management, multi-task pruning, and machine unlearning."
     ]
   },
   "news": [
+    {
+      "date": "2026.12",
+      "tag": "ICLR 2027",
+      "text": "LoopQ: Quantization for Looped Language Models accepted to ICLR 2027."
+    },
     {
       "date": "2026.12",
       "tag": "NeurIPS",
@@ -97,16 +103,16 @@ window.SITE_DATA = {
   "publications": [
     {
       "id": "2026-loopq",
-      "title": "LOOPQ: Quantization for Looped Language Models",
+      "title": "LoopQ: Quantization for Looped Language Models",
       "shortName": "LoopQ",
-      "authors": "<b>Rui Fang</b>, Hsi-Wen Chen, and Ming-Syan Chen",
+      "authors": "<b>Rui Fang</b>, Hsi-Wen Chen, Chia-Ming Cheng, and Ming-Syan Chen",
       "equalContribution": false,
       "venue": "International Conference on Learning Representations (ICLR 2027)",
-      "venueShort": "ICLR 2027 · Under review",
-      "year": 2026,
-      "date": "2026-05-01",
-      "category": "submissions",
-      "status": "under-review",
+      "venueShort": "ICLR 2027 · Accepted",
+      "year": 2027,
+      "date": "2027-01-01",
+      "category": "conferences",
+      "status": "accepted",
       "selected": 1,
       "pillar": "inference",
       "tags": [
@@ -115,11 +121,11 @@ window.SITE_DATA = {
         "W4A4"
       ],
       "tldr": "Preserves a shared quantized backbone while resolving cross-loop activation drift, transition spikes, and error accumulation via loop-aware scaling, selective transformation, cross-loop transition adapters, and trajectory-aware calibration.",
-      "paperUrl": "",
+      "paperUrl": "https://arxiv.org/abs/2605.16343",
       "codeUrl": "",
-      "citation": "Rui Fang, Hsi-Wen Chen, and Ming-Syan Chen. (2026). LOOPQ: Quantization for Looped Language Models. Under review at ICLR 2027.",
-      "bibtex": "@unpublished{fang2026loopq,\n  title={LOOPQ: Quantization for Looped Language Models},\n  author={Fang, Rui and Chen, Hsi-Wen and Chen, Ming-Syan},\n  note={Under review at ICLR 2027},\n  year={2026}\n}",
-      "figureImg": "/assets/home/figures/loopq.png",
+      "citation": "Rui Fang, Hsi-Wen Chen, Chia-Ming Cheng, and Ming-Syan Chen. (2027). \"LoopQ: Quantization for Looped Language Models.\" International Conference on Learning Representations (ICLR 2027, accepted).",
+      "bibtex": "@inproceedings{fang2027loopq,\n  title={{LoopQ}: Quantization for Looped Language Models},\n  author={Fang, Rui and Chen, Hsi-Wen and Cheng, Chia-Ming and Chen, Ming-Syan},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2027}\n}",
+      "figureImg": "./figures/loopq.png",
       "figureCaption": "Figure 1 (LoopQ) — Accuracy–storage comparison and cross-loop relative L2 error (left); loop-aware scaling, selective (≤5%) transformations, cross-loop transition adapters, and trajectory-aware calibration (right).",
       "overview": [
         "Looped language models increase effective depth by repeatedly applying shared Transformer blocks. This reuse saves parameters but makes post-training quantization sensitive to how computation evolves across loops. The same block encounters different hidden-state distributions, quantized states are passed across loop boundaries, and errors introduced early can accumulate during later iterations. LOOPQ studies these three sources of degradation and develops a quantization framework around them.",
@@ -475,7 +481,7 @@ window.SITE_DATA = {
     }
   ],
   "cv": {
-    "pdfUpdated": "2026-09-28",
+    "pdfUpdated": "2026-12-17",
     "education": [
       {
         "school": "National Taiwan University",

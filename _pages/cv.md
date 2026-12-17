@@ -3,7 +3,7 @@ layout: page
 title: "CV"
 permalink: /cv/
 description: Education, research, and academic service.
-pdf_updated: '2026-09-28'
+pdf_updated: '2026-12-17'
 redirect_from:
   - /resume
 ---

@@ -38,3 +38,7 @@ Sources checked for the expanded text:
 - Mask as Memory: [Springer chapter](https://link.springer.com/chapter/10.1007/978-3-032-37667-1_23), including the PruneStream components and the five-task evaluation.
 - SEAL: the author's [NTU thesis abstract](https://tdr.lib.ntu.edu.tw/handle/123456789/98825?mode=full) supports the framework description. No thesis-only numerical result is presented as a conference-paper result. [Crossref's publisher-deposited record](https://api.crossref.org/works/10.1109/EdgeCom66327.2025.00030) confirms the paper's DOI and title; the previous DOI, `10.1109/EDGE67615.2025.00026`, returned 404 and was corrected.
 - LOOPQ: the user-supplied `41948_LoopQ_Quantization_for_L.pdf` (ICLR 2027 submission). The overview reflects loop-aware scaling, selective transformations, transition adapters, and trajectory-aware calibration. The 67.8% result is an average **relative** improvement over the strongest static baseline for each comparison, not a percentage-point gain. The supplied PDF is not added to the public site, and the arXiv link remains pending.
+
+## 2026-12-18 update
+
+The author confirmed LoopQ was accepted at ICLR 2027. [arXiv v2](https://arxiv.org/abs/2605.16343v2) confirms the title and four authors, including Chia-Ming Cheng. This supersedes the earlier submission record. The PDF is the English industry CV dated 2026-12-17.

@@ -65,9 +65,9 @@ for slug, venue in [('2026-amortized-precision-quantization','NeurIPS 2026'), ('
     text = (root / 'publication' / slug / 'index.html').read_text()
     if venue not in text or '>Accepted<' not in text: errors.append(f'{slug}: acceptance missing')
 loopq = (root / 'publication/2026-loopq/index.html').read_text()
-for required in ('LOOPQ: QUANTIZATION FOR LOOPED LANGUAGE MODELS','ICLR 2027','Under review'):
+for required in ('LoopQ: Quantization for Looped Language Models', 'ICLR 2027', '>Accepted<', 'Chia-Ming Cheng', 'https://arxiv.org/abs/2605.16343'):
     if required not in loopq: errors.append('LOOPQ missing ' + required)
-if '2605.16343' in loopq: errors.append('LOOPQ still links to old arXiv version')
+if 'under review' in loopq.lower(): errors.append('LOOPQ still marked under review')
 if errors:
     print('\n'.join(errors)); sys.exit(1)
 print(f'PASS: {len(pages)} HTML pages, {len(publications)} publications, local links, metadata, sitemap, and publication status.')
